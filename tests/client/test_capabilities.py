@@ -229,7 +229,7 @@ async def test_modern_requests_can_restate_a_declared_boolean_sub_capability() -
 async def test_modern_requests_cannot_widen_the_session_ad(requested: dict[str, Any]) -> None:
     """SDK-defined: a request ad may remove capabilities but never add ones the client cannot fulfill."""
     dispatcher = _RecordingDispatcher(_discover_result_dict())
-    with anyio.fail_after(5):
+    with anyio.fail_after(5):  # pragma: no branch - 3.14 misreports the with arcs after a caught raise
         async with ClientSession(
             dispatcher=dispatcher,
             elicitation_callback=_decline_elicitation,
@@ -250,7 +250,7 @@ async def test_modern_requests_cannot_widen_the_session_ad(requested: dict[str, 
 async def test_modern_requests_reject_a_malformed_capability_ad() -> None:
     """SDK-defined: a request ad must parse as ClientCapabilities before it can narrow."""
     dispatcher = _RecordingDispatcher(_discover_result_dict())
-    with anyio.fail_after(5):
+    with anyio.fail_after(5):  # pragma: no branch - 3.14 misreports the with arcs after a caught raise
         async with ClientSession(dispatcher=dispatcher) as session:
             await session.discover()
             with pytest.raises(ValueError) as exc_info:
